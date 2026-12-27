@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/fusion-resource-packs.yml"
+      - "README.md"
   workflow_dispatch:
 
 permissions:
