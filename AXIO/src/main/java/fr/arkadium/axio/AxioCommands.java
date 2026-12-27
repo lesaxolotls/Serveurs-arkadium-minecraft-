@@ -5,11 +5,15 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public final class AxioCommands {
-    @SubscribeEvent
-    public void register(RegisterCommandsEvent event) {
+    private AxioCommands() {}
+
+    static void register() {
+        RegisterCommandsEvent.BUS.addListener(AxioCommands::onRegisterCommands);
+    }
+
+    private static void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(
                 Commands.literal("axio")
                         .then(Commands.literal("ask")
