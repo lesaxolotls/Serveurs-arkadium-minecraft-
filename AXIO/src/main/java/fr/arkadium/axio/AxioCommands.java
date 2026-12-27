@@ -22,7 +22,7 @@ public final class AxioCommands {
                                             ServerPlayer player = context.getSource().getPlayerOrException();
                                             String prompt = StringArgumentType.getString(context, "message");
                                             AxioAI.ask(player.getServer(), player.getUUID(),
-                                                    player.getGameProfile().getName(), prompt);
+                                                    player.getGameProfile().name(), prompt);
                                             player.sendSystemMessage(Component.literal("§b[AXIO] §7Je réfléchis..."));
                                             return 1;
                                         })))
