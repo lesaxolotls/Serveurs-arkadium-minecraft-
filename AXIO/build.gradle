@@ -10,24 +10,26 @@ base.archivesName = 'axio'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 minecraft {
-    mappings channel: 'official', version: '1.21.11'
     runs {
         configureEach {
-            workingDir.convention layout.projectDirectory.dir('run')
+            workingDir = layout.projectDirectory.dir('run')
+            systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
         }
-        server {
+        register('server') {
             args '--nogui'
-            mods {
-                axio {
-                    source sourceSets.main
-                }
-            }
         }
     }
 }
 
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
 dependencies {
-    minecraft 'net.minecraftforge:forge:1.21.11-61.2.6'
+    implementation minecraft.dependency('net.minecraftforge:forge:1.21.11-61.2.6')
 }
 
 tasks.withType(JavaCompile).configureEach {
