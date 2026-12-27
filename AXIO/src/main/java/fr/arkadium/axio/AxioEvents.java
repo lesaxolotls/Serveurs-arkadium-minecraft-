@@ -20,14 +20,14 @@ public final class AxioEvents {
 
     private static void onJoin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            AxioAI.observe(player.getServer(), player.getUUID(), player.getGameProfile().getName(),
+            AxioAI.observe(player.getServer(), player.getUUID(), player.getGameProfile().name(),
                     "vient de rejoindre le serveur.");
         }
     }
 
     private static void onLeave(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer player && player.getServer() != null) {
-            AxioAI.observe(player.getServer(), player.getUUID(), player.getGameProfile().getName(),
+            AxioAI.observe(player.getServer(), player.getUUID(), player.getGameProfile().name(),
                     "vient de quitter le serveur.");
         }
     }
@@ -36,28 +36,28 @@ public final class AxioEvents {
         ServerPlayer player = event.getPlayer();
         String message = event.getRawText();
         if (player != null && message != null && !message.isBlank()) {
-            AxioAI.observe(player.getServer(), player.getUUID(), player.getGameProfile().getName(),
+            AxioAI.observe(player.getServer(), player.getUUID(), player.getGameProfile().name(),
                     "a écrit dans le chat : « " + message + " ».");
         }
     }
 
     private static void onBlockBreak(BlockEvent.BreakEvent event) {
         if (event.getPlayer() instanceof ServerPlayer player) {
-            AxioAI.observe(player.getServer(), player.getUUID(), player.getGameProfile().getName(),
+            AxioAI.observe(player.getServer(), player.getUUID(), player.getGameProfile().name(),
                     "vient de casser un bloc " + event.getState().getBlock().getName().getString() + ".");
         }
     }
 
     private static void onBlockPlace(BlockEvent.EntityPlaceEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            AxioAI.observe(player.getServer(), player.getUUID(), player.getGameProfile().getName(),
+            AxioAI.observe(player.getServer(), player.getUUID(), player.getGameProfile().name(),
                     "vient de poser un bloc " + event.getPlacedBlock().getBlock().getName().getString() + ".");
         }
     }
 
     private static void onDeath(LivingDeathEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            AxioAI.observe(player.getServer(), player.getUUID(), player.getGameProfile().getName(),
+            AxioAI.observe(player.getServer(), player.getUUID(), player.getGameProfile().name(),
                     "vient de mourir.");
         }
     }
