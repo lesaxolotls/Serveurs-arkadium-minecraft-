@@ -1,0 +1,6 @@
+name: ArkadiumMusicScreen
+version: 1.0.0
+main: fr.arkadium.musicscreen.ArkadiumMusicScreen
+api-version: '1.21'
+author: Arkadium
+description: Detecte un ecran mural 3x2 en beton noir et affiche les informations du jukebox proche.

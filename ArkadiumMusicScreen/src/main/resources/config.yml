@@ -1,0 +1,11 @@
+# Distance maximale de recherche du jukebox autour de l'ecran
+jukebox-search-radius: 5
+# Rafraichissement de l'affichage en ticks (20 = 1 seconde)
+update-period-ticks: 20
+# Duree des morceaux en secondes. Le titre doit correspondre au nom affiche de l'item disque.
+tracks:
+  "Tiki Tiki": 182
+display:
+  idle-title: "ARKADIUM MUSIC"
+  idle-subtitle: "Insere un disque dans le jukebox"
+  progress-length: 20
