@@ -72,10 +72,11 @@ public final class ArkadiumMusicScreen extends JavaPlugin implements Listener {
     private void detectAround(Block placed) {
         for (int facing = 0; facing < 4; facing++) {
             for (int dx = -2; dx <= 0; dx++) {
-                for (int dy = -1; dy <= 0; dy++) {
+                for (int dz = -2; dz <= 0; dz++) {
+                    for (int dy = -1; dy <= 0; dy++) {
                     int x = placed.getX() + dx;
                     int y = placed.getY() + dy;
-                    int z = placed.getZ();
+                    int z = placed.getZ() + dz;
                     Screen candidate = makeCandidate(placed.getWorld(), x, y, z, facing);
                     if (candidate != null && candidate.isValid()) {
                         if (screens.containsKey(candidate.key)) return;
@@ -83,6 +84,7 @@ public final class ArkadiumMusicScreen extends JavaPlugin implements Listener {
                         spawnDisplay(candidate);
                         getLogger().info("Ecran 3x2 detecte en " + x + "," + y + "," + z);
                         return;
+                    }
                     }
                 }
             }
@@ -185,7 +187,9 @@ public final class ArkadiumMusicScreen extends JavaPlugin implements Listener {
                 screen.lastRecord = title;
                 screen.startedAt = System.currentTimeMillis();
             }
-            int duration = getConfig().getInt("tracks." + title, 0);
+            // Read the track from its section so titles containing dots are handled safely.
+            int duration = getConfig().getConfigurationSection("tracks") == null
+                    ? 0 : getConfig().getConfigurationSection("tracks").getInt(title, 0);
             if (duration <= 0) {
                 text = Component.text("♪ " + title + "\n", NamedTextColor.AQUA, TextDecoration.BOLD)
                         .append(Component.text("Duree non configuree", NamedTextColor.YELLOW));
@@ -207,8 +211,24 @@ public final class ArkadiumMusicScreen extends JavaPlugin implements Listener {
     private String displayName(ItemStack item) {
         if (item == null || item.getType().isAir()) return "Aucun disque";
         ItemMeta meta = item.getItemMeta();
-        if (meta != null && meta.hasDisplayName()) {
-            return net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(meta.displayName());
+        if (meta != null) {
+            var plain = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText();
+            // Modern custom discs may use the item_name component instead of custom_name.
+            if (meta.hasItemName()) {
+                String name = plain.serialize(meta.itemName()).trim();
+                if (!name.isEmpty()) return name;
+            }
+            if (meta.hasDisplayName()) {
+                String name = plain.serialize(meta.displayName()).trim();
+                if (!name.isEmpty()) return name;
+            }
+            // Some custom-disc plugins expose their track title as the first lore line.
+            if (meta.hasLore() && meta.lore() != null) {
+                for (Component line : meta.lore()) {
+                    String name = plain.serialize(line).trim();
+                    if (!name.isEmpty()) return name;
+                }
+            }
         }
         return item.getType().name().toLowerCase(Locale.ROOT).replace('_', ' ');
     }
