@@ -1,0 +1,33 @@
+name: Build ArkadiumMusicScreen
+
+on:
+  push:
+    paths:
+      - "ArkadiumMusicScreen/**"
+      - ".github/workflows/build-arkadium-musicscreen.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: ArkadiumMusicScreen/pom.xml
+      - name: Build with Maven
+        working-directory: ArkadiumMusicScreen
+        run: mvn --batch-mode --no-transfer-progress clean package
+      - name: Upload plugin JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArkadiumMusicScreen-1.0.0
+          path: ArkadiumMusicScreen/target/ArkadiumMusicScreen-1.0.0.jar
+          if-no-files-found: error
+          retention-days: 14
